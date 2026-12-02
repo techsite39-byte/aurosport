@@ -18,31 +18,59 @@ export default function Header({ onBookNow, onNavigate }) {
   ];
 
   useEffect(() => {
+    let animationFrameId = null;
+
     const handleScroll = () => {
-      const scrollPos = window.scrollY;
-      setIsScrolled(scrollPos > 30);
+      if (animationFrameId !== null) return;
 
-      // Scroll Spy to highlight active section
-      const servicesEl = document.getElementById('services');
-      const facilitiesEl = document.getElementById('facilities');
-      const aboutEl = document.getElementById('about-info');
-      const footerEl = document.getElementById('footer-contact');
-
-      if (footerEl && scrollPos >= footerEl.offsetTop - 300) {
-        setActiveNav('Contact');
-      } else if (servicesEl && scrollPos >= servicesEl.offsetTop - 200) {
-        setActiveNav('Focus Sports');
-      } else if (facilitiesEl && scrollPos >= facilitiesEl.offsetTop - 200) {
-        setActiveNav('Facilities');
-      } else if (aboutEl && scrollPos >= aboutEl.offsetTop - 200) {
-        setActiveNav('Who Are We');
-      } else {
-        setActiveNav('Home');
-      }
+      animationFrameId = window.requestAnimationFrame(() => {
+        const nextIsScrolled = window.scrollY > 30;
+        setIsScrolled((current) => current === nextIsScrolled ? current : nextIsScrolled);
+        animationFrameId = null;
+      });
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (animationFrameId !== null) {
+        window.cancelAnimationFrame(animationFrameId);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    const navSections = [
+      { id: 'about-info', name: 'Who Are We' },
+      { id: 'facilities', name: 'Facilities' },
+      { id: 'services', name: 'Focus Sports' },
+      { id: 'footer-contact', name: 'Contact' },
+    ];
+    const visibleSections = new Set();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          visibleSections.add(entry.target.id);
+        } else {
+          visibleSections.delete(entry.target.id);
+        }
+      });
+
+      const activeSection = [...navSections]
+        .reverse()
+        .find((section) => visibleSections.has(section.id));
+      const nextActiveNav = activeSection?.name ?? 'Home';
+
+      setActiveNav((current) => current === nextActiveNav ? current : nextActiveNav);
+    }, { rootMargin: '0px 0px -20% 0px' });
+
+    navSections.forEach(({ id }) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+
+    return () => observer.disconnect();
   }, []);
 
   const handleNavClick = (linkName, href) => {

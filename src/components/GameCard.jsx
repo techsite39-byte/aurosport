@@ -86,6 +86,7 @@ export default function GameCard({ game, index, onBookNow }) {
           src={game.image}
           alt={game.title}
           loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-110 filter brightness-90 group-hover:brightness-100"
         />
 

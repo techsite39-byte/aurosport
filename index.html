@@ -13,12 +13,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Preload 5 Hero Slider Images -->
-    <link rel="preload" as="image" href="/hero1.png" />
-    <link rel="preload" as="image" href="/hero2.png" />
-    <link rel="preload" as="image" href="/hero3.png" />
-    <link rel="preload" as="image" href="/hero4.png" />
-    <link rel="preload" as="image" href="/hero5.png" />
+    <!-- Prioritize only the initial hero image; later slides load on demand. -->
+    <link rel="preload" as="image" href="/hero1.webp" />
   </head>
   <body class="bg-[#FFFFFF] text-[#101A17] selection:bg-[#B9F34B] selection:text-[#003D2C] antialiased overflow-x-hidden min-h-screen">
     <div id="root"></div>

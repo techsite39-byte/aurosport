@@ -177,6 +177,7 @@ export default function RelatedStoriesSection() {
                     alt={story.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                     loading="lazy"
+                    decoding="async"
                   />
                   {/* Subtle Image Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
@@ -295,6 +296,7 @@ export default function RelatedStoriesSection() {
                 <img
                   src={selectedStory.image}
                   alt={selectedStory.title}
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />

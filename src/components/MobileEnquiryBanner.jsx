@@ -106,11 +106,14 @@ export default function MobileEnquiryBanner() {
              ===================================================================== */}
           <div className="absolute inset-0 overflow-hidden">
             <motion.img
-              src="/tennis_banner_court_bg.jpg"
+              src="/tennis_banner_court_bg.webp"
               alt="Championship Tennis Court at Sunset"
-              animate={{
+              loading="lazy"
+              decoding="async"
+              whileInView={{
                 scale: [1, 1.05, 1],
               }}
+              viewport={{ once: false }}
               transition={{
                 duration: 20,
                 repeat: Infinity,

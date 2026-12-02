@@ -159,11 +159,14 @@ export default function CoachFinderBanner() {
              ===================================================================== */}
           <div className="absolute inset-0 overflow-hidden">
             <motion.img
-              src="/coach_finder_court.jpg"
+              src="/coach_finder_court.webp"
               alt="Elite Coach on Championship Tennis Court"
-              animate={{
+              loading="lazy"
+              decoding="async"
+              whileInView={{
                 scale: [1, 1.05, 1],
               }}
+              viewport={{ once: false }}
               transition={{
                 duration: 22,
                 repeat: Infinity,

@@ -111,6 +111,7 @@ export default function BookingModal({ game, isOpen, onClose }) {
             <img
               src={game.image}
               alt={game.title}
+              decoding="async"
               className="w-full h-full object-cover filter brightness-60"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/70 to-black/50" />

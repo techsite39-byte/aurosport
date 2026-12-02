@@ -97,10 +97,11 @@ export default function FaqSection() {
     >
       {/* Background Animated Gradient Lights & Tennis Atmosphere */}
       <motion.div 
-        animate={{
+        whileInView={{
           scale: [1, 1.08, 1],
           opacity: [0.35, 0.5, 0.35],
         }}
+        viewport={{ once: false }}
         transition={{
           duration: 10,
           repeat: Infinity,
@@ -110,10 +111,11 @@ export default function FaqSection() {
       />
       
       <motion.div 
-        animate={{
+        whileInView={{
           scale: [1, 1.12, 1],
           opacity: [0.1, 0.2, 0.1],
         }}
+        viewport={{ once: false }}
         transition={{
           duration: 14,
           repeat: Infinity,
@@ -125,10 +127,11 @@ export default function FaqSection() {
       {/* Oversized Subtle Tennis Racquet Outline Watermark with Gentle Float */}
       <div className="absolute -bottom-20 right-10 w-96 h-96 opacity-5 pointer-events-none hidden lg:block">
         <motion.div
-          animate={{
+          whileInView={{
             rotate: [0, 10, 0],
             y: [0, -15, 0],
           }}
+          viewport={{ once: false }}
           transition={{
             duration: 18,
             repeat: Infinity,

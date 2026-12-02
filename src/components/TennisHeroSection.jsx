@@ -12,55 +12,103 @@ import ClubTourModal from './ClubTourModal';
 
 // 5-Image sequence rotating continuously every 3000ms
 const HERO_SLIDES = [
-  { id: '01', image: '/hero1.png', alt: 'AUROSPORT - Championship Basketball & Sports', objectPos: 'object-center md:object-right' },
-  { id: '02', image: '/hero2.png', alt: 'AUROSPORT - Premium Archery Arena', objectPos: 'object-center md:object-right' },
-  { id: '03', image: '/hero3.png', alt: 'AUROSPORT - Elite Swimming Facility', objectPos: 'object-center' },
-  { id: '04', image: '/hero4.png', alt: 'AUROSPORT - Pro Cricket Academy', objectPos: 'object-center md:object-left' },
-  { id: '05', image: '/hero5.png', alt: 'AUROSPORT - Adventure Zipline Park', objectPos: 'object-center md:object-right' },
+  { id: '01', image: '/hero1.webp', alt: 'AUROSPORT - Championship Basketball & Sports', objectPos: 'object-center md:object-right' },
+  { id: '02', image: '/hero2.webp', alt: 'AUROSPORT - Premium Archery Arena', objectPos: 'object-center md:object-right' },
+  { id: '03', image: '/hero3.webp', alt: 'AUROSPORT - Elite Swimming Facility', objectPos: 'object-center' },
+  { id: '04', image: '/hero4.webp', alt: 'AUROSPORT - Pro Cricket Academy', objectPos: 'object-center md:object-left' },
+  { id: '05', image: '/hero5.webp', alt: 'AUROSPORT - Adventure Zipline Park', objectPos: 'object-center md:object-right' },
 ];
 
-export default function TennisHeroSection({ 
-  onSelectGame, 
-  onOpenAuth, 
-  onNavigate,
-  tourVideoUrl = "/Ahra.mp4" 
-}) {
-  const [isTourOpen, setIsTourOpen] = useState(false);
+function HeroSlideCarousel({ isPaused }) {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
-  const [isInitialMount, setIsInitialMount] = useState(true);
-
   const shouldReduceMotion = useReducedMotion();
+  const activeSlide = HERO_SLIDES[activeSlideIndex];
 
-  // Preload all 5 hero images to prevent loading flashes
   useEffect(() => {
-    HERO_SLIDES.forEach((slide) => {
-      const img = new Image();
-      img.src = slide.image;
-    });
-    setIsInitialMount(false);
-  }, []);
+    if (shouldReduceMotion) return undefined;
 
-  // Manual selection handler for right-side number indicators
-  const handleSelectSlide = (targetIndex) => {
-    if (targetIndex === activeSlideIndex) return;
-    setActiveSlideIndex(targetIndex);
-  };
+    const nextSlide = HERO_SLIDES[(activeSlideIndex + 1) % HERO_SLIDES.length];
+    const preloadTimeout = window.setTimeout(() => {
+      const image = new Image();
+      image.fetchPriority = 'low';
+      image.src = nextSlide.image;
+    }, 1500);
 
-  // Automatic slide rotation every 3000ms (3 seconds)
-  // - Loops continuously through hero1 -> hero2 -> hero3 -> hero4 -> hero5 -> hero1
-  // - Pauses when the video popup is open, resumes after popup closes
-  // - Cleans up interval on unmount or slide change, preventing multiple intervals
+    return () => window.clearTimeout(preloadTimeout);
+  }, [activeSlideIndex, shouldReduceMotion]);
+
   useEffect(() => {
-    if (isTourOpen) return;
+    if (isPaused || shouldReduceMotion) return undefined;
 
-    const intervalId = setInterval(() => {
-      setActiveSlideIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    const intervalId = window.setInterval(() => {
+      setActiveSlideIndex((index) => (index + 1) % HERO_SLIDES.length);
     }, 3000);
 
-    return () => {
-      clearInterval(intervalId);
-    };
-  }, [isTourOpen, activeSlideIndex]);
+    return () => window.clearInterval(intervalId);
+  }, [isPaused, shouldReduceMotion]);
+
+  const handleSelectSlide = (targetIndex) => {
+    setActiveSlideIndex((currentIndex) => (
+      currentIndex === targetIndex ? currentIndex : targetIndex
+    ));
+  };
+
+  return (
+    <>
+      <div className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
+        <AnimatePresence initial={false}>
+          <motion.img
+            key={`hero-slide-${activeSlide.id}`}
+            src={activeSlide.image}
+            alt={activeSlide.alt}
+            loading="eager"
+            fetchPriority={activeSlideIndex === 0 ? 'high' : 'low'}
+            decoding="async"
+            initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : 1.04 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{
+              duration: shouldReduceMotion ? 0.2 : 0.8,
+              ease: [0.25, 0.1, 0.25, 1],
+            }}
+            className={`absolute inset-0 w-full h-full object-cover ${activeSlide.objectPos}`}
+          />
+        </AnimatePresence>
+      </div>
+
+      <div className="relative z-20 flex flex-col items-center gap-2 sm:gap-2.5 mr-3 sm:mr-6 lg:mr-8 select-none">
+        {HERO_SLIDES.map((slide, index) => {
+          const isActive = activeSlideIndex === index;
+          return (
+            <button
+              key={slide.id}
+              id={`hero-slide-btn-${slide.id}`}
+              type="button"
+              onClick={() => handleSelectSlide(index)}
+              aria-label={`Slide ${slide.id}`}
+              aria-pressed={isActive}
+              className={`transition-all duration-300 cursor-pointer flex items-center justify-center font-bold ${
+                isActive
+                  ? 'w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white text-[#003D2C] shadow-md scale-105 ring-2 ring-[#B9F34B] text-xs'
+                  : 'w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black/45 hover:bg-black/65 text-white/90 border border-white/15 backdrop-blur-sm text-[11px]'
+              }`}
+            >
+              {slide.id}
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+export default function TennisHeroSection({
+  onSelectGame,
+  onOpenAuth,
+  onNavigate,
+  tourVideoUrl = "/Ahra.mp4"
+}) {
+  const [isTourOpen, setIsTourOpen] = useState(false);
 
   const handleNavClick = (href) => {
     if (onNavigate) {
@@ -105,53 +153,10 @@ export default function TennisHeroSection({
         <div className="relative">
           {/* Main Hero Container (Deep Forest Green #003D2C) */}
           <div className="relative w-full rounded-[28px] sm:rounded-[36px] bg-[#003D2C] overflow-hidden shadow-2xl h-[380px] sm:h-[460px] lg:h-[520px] flex items-center justify-end border border-[#004D38]">
-          
-            {/* Full-width Photographic Hero Slide Image (Single active image at a time, fills complete container) */}
-            <div className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
-              <AnimatePresence initial={false}>
-                <motion.img
-                  key={`hero-slide-${HERO_SLIDES[activeSlideIndex].id}`}
-                  src={HERO_SLIDES[activeSlideIndex].image}
-                  alt={HERO_SLIDES[activeSlideIndex].alt}
-                  initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : 1.04 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{
-                    duration: shouldReduceMotion ? 0.2 : 0.8,
-                    ease: [0.25, 0.1, 0.25, 1],
-                  }}
-                  className={`absolute inset-0 w-full h-full object-cover ${HERO_SLIDES[activeSlideIndex].objectPos}`}
-                />
-              </AnimatePresence>
-            </div>
+            <HeroSlideCarousel isPaused={isTourOpen} />
 
             {/* Subtle right-side gradient vignette to ensure slide indicators stay crisp & readable */}
             <div className="absolute inset-y-0 right-0 w-24 sm:w-36 bg-gradient-to-l from-black/40 via-black/15 to-transparent pointer-events-none z-10" />
-
-            {/* ========================================================== */}
-            {/* VERTICAL SLIDE NUMBER INDICATORS ON RIGHT SIDE (01 - 05)   */}
-            {/* ========================================================== */}
-            <div className="relative z-20 flex flex-col items-center gap-2 sm:gap-2.5 mr-3 sm:mr-6 lg:mr-8 select-none">
-              {HERO_SLIDES.map((slide, index) => {
-                const isActive = activeSlideIndex === index;
-                return (
-                  <button
-                    key={slide.id}
-                    id={`hero-slide-btn-${slide.id}`}
-                    type="button"
-                    onClick={() => handleSelectSlide(index)}
-                    aria-label={`Slide ${slide.id}`}
-                    className={`transition-all duration-300 cursor-pointer flex items-center justify-center font-bold ${
-                      isActive
-                        ? 'w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white text-[#003D2C] shadow-md scale-105 ring-2 ring-[#B9F34B] text-xs'
-                        : 'w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black/45 hover:bg-black/65 text-white/90 border border-white/15 backdrop-blur-sm text-[11px]'
-                    }`}
-                  >
-                    {slide.id}
-                  </button>
-                );
-              })}
-            </div>
           </div>
 
           {/* ========================================================== */}
@@ -230,8 +235,10 @@ export default function TennisHeroSection({
             >
               {/* Background Court Balls & Racket Photo */}
               <img
-                src="/court_booking_card.jpg"
+                src="/court_booking_card.webp"
                 alt="Close-up of tennis racket and balls on clay court"
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
               />
 
@@ -260,8 +267,10 @@ export default function TennisHeroSection({
             >
               {/* Background Tennis Player Coaching Photo */}
               <img
-                src="/tennis_coaching_card.jpg"
+                src="/tennis_coaching_card.webp"
                 alt="Tennis player practicing athletic shot with coach"
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
               />
 
@@ -384,8 +393,10 @@ export default function TennisHeroSection({
                 title="Click to Watch Club Tour"
               >
                 <img
-                  src="/tennis_club_aerial_tour.jpg"
+                  src="/tennis_club_aerial_tour.webp"
                   alt="Aerial drone photography of championship tennis club grounds"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
 

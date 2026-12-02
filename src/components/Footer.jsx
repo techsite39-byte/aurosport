@@ -67,11 +67,12 @@ export default function Footer({ onCategoryClick }) {
       {/* 2. Animated Decorative Tennis Ball gliding on gentle background trajectory */}
       <div className="absolute top-12 left-10 pointer-events-none opacity-40 hidden sm:block">
         <motion.div
-          animate={{
+          whileInView={{
             x: [0, 80, 160, 80, 0],
             y: [0, -18, 0, 18, 0],
             rotate: [0, 180, 360, 540, 720],
           }}
+          viewport={{ once: false }}
           transition={{
             duration: 16,
             repeat: Infinity,
@@ -96,6 +97,8 @@ export default function Footer({ onCategoryClick }) {
                 <img
                   src="/logo%20(3).png"
                   alt="AUROSPORT"
+                  loading="lazy"
+                  decoding="async"
                   className="h-12 sm:h-14 w-auto max-w-[170px] sm:max-w-[200px] object-contain"
                 />
               </div>

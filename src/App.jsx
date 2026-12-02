@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { lazy, Suspense, useState } from 'react';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
-import BookingModal from './components/BookingModal';
-import AuthModal from './components/AuthModal';
 import { gamesData } from './data/games';
+
+const BookingModal = lazy(() => import('./components/BookingModal'));
+const AuthModal = lazy(() => import('./components/AuthModal'));
 
 export default function App() {
   const [selectedGame, setSelectedGame] = useState(null);
@@ -68,18 +69,37 @@ export default function App() {
       />
 
       {/* Booking Modal */}
-      <BookingModal
-        game={selectedGame}
-        isOpen={isBookingOpen}
-        onClose={handleCloseBooking}
-      />
+      {isBookingOpen && (
+        <Suspense
+          fallback={(
+            <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/20 text-sm font-bold text-white" role="status" aria-live="polite">
+              Loading booking form...
+            </div>
+          )}
+        >
+          <BookingModal
+            game={selectedGame}
+            isOpen={isBookingOpen}
+            onClose={handleCloseBooking}
+          />
+        </Suspense>
+      )}
 
-      {/* Auth Modal (Login / Sign Up) */}
-      <AuthModal
-        isOpen={authModal.isOpen}
-        initialMode={authModal.mode}
-        onClose={handleCloseAuth}
-      />
+      {authModal.isOpen && (
+        <Suspense
+          fallback={(
+            <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/20 text-sm font-bold text-white" role="status" aria-live="polite">
+              Loading account form...
+            </div>
+          )}
+        >
+          <AuthModal
+            isOpen={authModal.isOpen}
+            initialMode={authModal.mode}
+            onClose={handleCloseAuth}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

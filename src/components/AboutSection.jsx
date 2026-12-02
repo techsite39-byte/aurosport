@@ -197,11 +197,14 @@ export default function AboutSection({ onExploreFacilities }) {
           >
             {/* Automatic Subtle Zoom Animation */}
             <motion.img
-              src="/tennis_player.jpg"
+              src="/tennis_player.webp"
               alt="Professional Tennis Player at Vantage Tennis Club"
-              animate={{
+              loading="lazy"
+              decoding="async"
+              whileInView={{
                 scale: [1, 1.05, 1],
               }}
+              viewport={{ once: false }}
               transition={{
                 duration: 12,
                 repeat: Infinity,

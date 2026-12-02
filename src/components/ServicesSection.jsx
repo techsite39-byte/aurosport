@@ -21,7 +21,7 @@ export default function ServicesSection({ onBookService }) {
       heading: 'Training for Every Level',
       description: 'Programs designed for all ages and skill levels.',
       features: ['ATP/ITF Certified Coaching', 'High-Performance Junior Pathway', 'Weekly Adult Drills & Clinics'],
-      image: '/tennis_training.jpg',
+      image: '/tennis_training.webp',
       badge: 'All Skill Levels',
     },
     {
@@ -30,7 +30,7 @@ export default function ServicesSection({ onBookService }) {
       heading: 'Play Your Best Game',
       description: 'Step into a space built for players to grow, compete, and thrive.',
       features: ['16 Tournament Lawn & Clay Courts', 'Smart Hawk-Eye Tracking Pods', 'Floodlit Night Play Until 11 PM'],
-      image: '/tennis_court.jpg',
+      image: '/tennis_court.webp',
       badge: 'Daily 6 AM – 11 PM',
     },
     {
@@ -39,7 +39,7 @@ export default function ServicesSection({ onBookService }) {
       heading: 'Sanctioned Tournaments',
       description: 'Compete in seasonal club opens, handicap ladders, and charity mixed doubles.',
       features: ['Seasonal Grand Slam Ladders', 'Sanctioned UTR & ITF Events', 'Trophy Cups & Member Honors'],
-      image: '/tennis_tournaments.jpg',
+      image: '/tennis_tournaments.webp',
       badge: 'Summer 2026 Live',
     },
     {
@@ -48,7 +48,7 @@ export default function ServicesSection({ onBookService }) {
       heading: 'Master-Level Biomechanics',
       description: 'One-on-one technical clinics with high-speed video stroke diagnostics.',
       features: ['High-Speed Video Analysis', 'Serve Speed & Spin Diagnostics', 'Tactical Match Sparring'],
-      image: '/tennis_player.jpg',
+      image: '/tennis_player.webp',
       badge: 'Bespoke Sessions',
     },
   ];
@@ -92,10 +92,11 @@ export default function ServicesSection({ onBookService }) {
       {/* Decorative Floating Tennis Ball Graphic */}
       <div className="absolute top-16 right-16 pointer-events-none opacity-30 hidden md:block">
         <motion.div
-          animate={{
+          whileInView={{
             y: [0, -14, 0],
             rotate: [0, 90, 180, 270, 360],
           }}
+          viewport={{ once: false }}
           transition={{
             duration: 8,
             repeat: Infinity,
@@ -195,9 +196,12 @@ export default function ServicesSection({ onBookService }) {
                     <motion.img
                       src={card.image}
                       alt={card.heading}
-                      animate={{
+                      loading="lazy"
+                      decoding="async"
+                      whileInView={{
                         scale: [1, 1.05, 1],
                       }}
+                      viewport={{ once: false }}
                       transition={{
                         duration: 12,
                         repeat: Infinity,

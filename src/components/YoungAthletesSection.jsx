@@ -293,10 +293,11 @@ export default function YoungAthletesSection({ onRegister }) {
                   className="w-full h-auto aspect-[4/3] overflow-hidden bg-[#F2F5F3]"
                 >
                   <img
-                    src="/young_athletes.jpg"
+                    src="/young_athletes.webp"
                     alt="Two Young Tennis Athletes in Training"
                     className="w-full h-full object-cover object-center"
                     loading="lazy"
+                    decoding="async"
                   />
                 </motion.div>
 
@@ -330,9 +331,10 @@ export default function YoungAthletesSection({ onRegister }) {
                     className={`absolute ${badge.position} z-20 pointer-events-none`}
                   >
                     <motion.div
-                      animate={{
+                      whileInView={{
                         y: [0, -7, 0],
                       }}
+                      viewport={{ once: false }}
                       transition={{
                         duration: badge.floatDuration,
                         repeat: Infinity,

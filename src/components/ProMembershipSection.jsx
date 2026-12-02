@@ -78,10 +78,11 @@ export default function ProMembershipSection({ onJoinMembership, onExplorePlan }
               {/* INTEGRATED TENNIS BALL PHOTOGRAPHY WITH GENTLE FLOATING & SUBTLE ROTATION */}
               <div className="absolute -top-8 -right-8 w-32 h-32 sm:w-48 sm:h-48 lg:w-56 lg:h-56 pointer-events-none select-none opacity-85 lg:opacity-95">
                 <motion.div
-                  animate={{
+                  whileInView={{
                     y: [0, -12, 0],
                     rotate: [0, 90, 180, 270, 360],
                   }}
+                  viewport={{ once: false }}
                   transition={{
                     y: {
                       duration: 6,
@@ -97,8 +98,10 @@ export default function ProMembershipSection({ onJoinMembership, onExplorePlan }
                   className="relative w-full h-full"
                 >
                   <img
-                    src="/tennis_ball_pro.jpg"
+                    src="/tennis_ball_pro.webp"
                     alt="Official Tennis Ball"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover rounded-full shadow-[0_15px_35px_rgba(0,0,0,0.5)] border-2 border-[#B9F34B]/30"
                   />
                   {/* Soft Rim Light Overlay */}
@@ -265,10 +268,11 @@ export default function ProMembershipSection({ onJoinMembership, onExplorePlan }
             {/* Subtle floating tennis ball decorative accent on right */}
             <div className="hidden sm:block absolute -right-6 top-0 w-20 h-20 opacity-20 pointer-events-none">
               <motion.div
-                animate={{
+                whileInView={{
                   y: [0, -10, 0],
                   rotate: [0, 180, 360],
                 }}
+                viewport={{ once: false }}
                 transition={{
                   duration: 10,
                   repeat: Infinity,

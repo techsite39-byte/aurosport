@@ -9,7 +9,7 @@ export default function TestimonialsSection() {
       type: 'green',
       name: 'Alexander Wright',
       role: 'Tennis Member',
-      avatar: '/testimonial_alexander.jpg',
+      avatar: '/testimonial_alexander.webp',
       rating: 5,
       review:
         'The coaching methodology here completely transformed my tournament game. Coach Marcus’s biomechanics analysis and high-speed video stroke diagnostics helped me add 15 mph to my first serve within two months. Truly world-class mentorship!',
@@ -21,7 +21,7 @@ export default function TestimonialsSection() {
       type: 'lime',
       name: 'Camilla Dupont',
       role: 'Club Member',
-      avatar: '/testimonial_camilla.jpg',
+      avatar: '/testimonial_camilla.webp',
       rating: 5,
       review:
         'Playing on their pristine championship grass courts feels just like Wimbledon. The clubhouse atmosphere, friendly Friday night mixers, and floodlit court reservations make this club second to none. The community is so welcoming!',
@@ -33,7 +33,7 @@ export default function TestimonialsSection() {
       type: 'white',
       name: 'Dr. Rajesh Sharma',
       role: 'Parent / Guardian',
-      avatar: '/testimonial_rajesh.jpg',
+      avatar: '/testimonial_rajesh.webp',
       rating: 5,
       review:
         'Our daughter enrolled in the Junior Elite Academy last year and the transformation in her confidence and athletic discipline has been incredible. The coaches foster genuine sportsmanship and a lifelong love for tennis.',
@@ -54,10 +54,11 @@ export default function TestimonialsSection() {
       {/* Decorative Floating Background Tennis Balls with Realistic Floating */}
       <div className="absolute top-16 left-10 pointer-events-none opacity-40 hidden md:block">
         <motion.div
-          animate={{
+          whileInView={{
             y: [0, -14, 0],
             rotate: [0, 180, 360],
           }}
+          viewport={{ once: false }}
           transition={{
             duration: 12,
             repeat: Infinity,
@@ -65,16 +66,17 @@ export default function TestimonialsSection() {
           }}
           className="w-12 h-12 rounded-full overflow-hidden shadow-lg border border-[#B9F34B]/40"
         >
-          <img src="/tennis_ball_pro.jpg" alt="Tennis Ball" className="w-full h-full object-cover" />
+          <img src="/tennis_ball_pro.webp" alt="Tennis Ball" loading="lazy" decoding="async" className="w-full h-full object-cover" />
         </motion.div>
       </div>
 
       <div className="absolute bottom-16 right-12 pointer-events-none opacity-30 hidden md:block">
         <motion.div
-          animate={{
+          whileInView={{
             y: [0, 14, 0],
             rotate: [360, 180, 0],
           }}
+          viewport={{ once: false }}
           transition={{
             duration: 15,
             repeat: Infinity,
@@ -82,7 +84,7 @@ export default function TestimonialsSection() {
           }}
           className="w-14 h-14 rounded-full overflow-hidden shadow-xl border border-[#003D2C]/20"
         >
-          <img src="/tennis_ball_pro.jpg" alt="Tennis Ball" className="w-full h-full object-cover" />
+          <img src="/tennis_ball_pro.webp" alt="Tennis Ball" loading="lazy" decoding="async" className="w-full h-full object-cover" />
         </motion.div>
       </div>
 
@@ -231,9 +233,11 @@ export default function TestimonialsSection() {
                         borderColor: isGreen ? '#B9F34B' : isLime ? '#003D2C' : '#003D2C',
                       }}
                     >
-                      <img 
+                      <img
                         src={item.avatar} 
                         alt={item.name} 
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover" 
                       />
                     </div>
